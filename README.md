@@ -1,7 +1,7 @@
 # Halai AI Skills
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.1.0-green.svg)](./VERSION)
+[![Version](https://img.shields.io/badge/version-0.2.0-green.svg)](./VERSION)
 [![Skills](https://img.shields.io/badge/skills-4-blueviolet.svg)](#skills)
 
 Agent skills for generative media via [Halai](https://hallah.ai) — image, video, UGC, marketing, and product studios. Works with Claude Code, Cursor, Codex, and any agent that loads Markdown-based skills.
@@ -62,11 +62,15 @@ All four skills route through the same MCP connection — credits, daily / month
 | Any image or video from a prompt | `halai-generate` | Calls `generate_image` / `generate_video`, then `check_generation` with `wait: true` |
 | Image with a reference photo (style, character, composition) | `halai-generate` | Pass `reference_image_url` |
 | Image-to-video animation | `halai-generate` | Pass `reference_image_url` to `generate_video` |
+| **Image with Arabic / on-image text** | **`halai-marketing-studio`** | **`output_type: "image"` — best on-image typography** |
 | Presenter video reading a script | `halai-ugc-studio` | Provide `script` + `presenter_image_url` |
 | Branded marketing image or video from a product photo | `halai-marketing-studio` | Provide `product_image_url` + creative `prompt` |
 | Studio-quality product photo in a custom scene | `halai-product-studio` | Provide `product_image_url` + `scene_prompt` |
+| Fix / improve a product image | `halai-product-studio` | Pass the user's photo as `product_image_url` |
 | Check credit balance or daily caps | any skill | All skills can call `get_credits` |
 | Discover what models Halai exposes today | any skill | Call `list_models` (returns brand-safe catalog) |
+
+For the **full routing playbook** (what tool wins when multiple skills could apply, special cases like Arabic typography, multi-step chains, anti-patterns), see [SCENARIOS.md](./SCENARIOS.md). Every SKILL.md links to it.
 
 ## Connecting Halai to your agent
 

@@ -1,5 +1,5 @@
 ---
-version: 0.1.0
+version: 0.2.0
 name: halai-generate
 description: |
   Generate images and videos via Halai. Use when: "generate an image",
@@ -121,5 +121,6 @@ See `references/troubleshooting.md` for more.
 
 Load on demand:
 
+- **`../SCENARIOS.md`** — **Top-level routing playbook.** Read this when the user request could plausibly fit another skill (e.g. typography work, branded ads, presenter UGC). Tells you which skill wins per scenario.
 - `references/model-catalog.md` — intent → capability mapping (no provider names)
 - `references/troubleshooting.md` — common errors and fixes

@@ -1,5 +1,5 @@
 ---
-version: 0.1.0
+version: 0.2.0
 name: halai-product-studio
 description: |
   Generate studio-quality product photography via Halai. Place a product in
@@ -143,3 +143,7 @@ Halai delivers a high-resolution image suitable for print and large-format displ
 - Pasting the assembled prompt back to the user — they want the URL.
 - Using this skill for a presenter / UGC video — that's `halai-ugc-studio`'s job.
 - Using this skill for branded marketing creative with on-image text — that's `halai-marketing-studio`'s job.
+
+## Reference docs
+
+- **`../SCENARIOS.md`** — **Top-level routing playbook.** Read this when the user request could plausibly fit marketing studio (branded ads), UGC studio (presenter clip), or generic generate (no product context). Tells you which skill wins per scenario.

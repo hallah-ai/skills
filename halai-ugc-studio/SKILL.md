@@ -1,5 +1,5 @@
 ---
-version: 0.1.0
+version: 0.2.0
 name: halai-ugc-studio
 description: |
   Generate UGC-style videos via Halai. A presenter character speaks a script
@@ -112,4 +112,5 @@ See `references/presenter-guide.md` for what photos work best as the presenter i
 
 ## Reference docs
 
+- **`../SCENARIOS.md`** — **Top-level routing playbook.** Read this when the user might want something other than a presenter clip (e.g. a marketing ad video, an animated still). Tells you which skill wins per scenario.
 - `references/presenter-guide.md` — what presenter photos work best, sizing, lighting, common mistakes

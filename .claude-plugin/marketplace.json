@@ -9,7 +9,7 @@
       "name": "halai",
       "source": "./",
       "description": "Image and video generation, UGC composition, marketing creative, and product photography via the Halai MCP server.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "skills": [
         {
           "name": "generate",

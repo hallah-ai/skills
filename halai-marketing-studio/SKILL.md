@@ -1,5 +1,5 @@
 ---
-version: 0.1.0
+version: 0.2.0
 name: halai-marketing-studio
 description: |
   Generate branded marketing creative via Halai. Image or video built from a
@@ -143,3 +143,7 @@ Halai picks a sensible default per output type. The MCP tool does not currently 
 | Clean product photo doesn't exist yet | Run `halai-product-studio` first to produce a hero shot, reuse its URL as `product_image_url` here |
 | Need 3 variants (1:1 + 9:16 + 16:9) | Run this skill three times with different prompts emphasising the format use case, or run once and crop |
 | Need a campaign with presenter UGC AND a static marketing image | Run `halai-ugc-studio` for the UGC, then this skill for the static — they use different aesthetics intentionally |
+
+## Reference docs
+
+- **`../SCENARIOS.md`** — **Top-level routing playbook.** Read this for any user request that touches typography (especially Arabic), branded creative, festive / cultural moments, or workflows that span multiple skills. Marketing studio is the default for **all image-with-text jobs** including Arabic.
