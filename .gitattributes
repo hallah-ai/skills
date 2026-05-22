@@ -1,0 +1,24 @@
+# GitHub Linguist hints — controls what the repo's language bar shows.
+#
+# This is a Markdown-driven skills package. The shell scripts and JSON
+# manifests are infrastructure, not the substance of the repo. Without
+# these overrides the language bar reads "Shell 100%" because Linguist
+# doesn't count Markdown as "code" by default. Marking the support files
+# as `linguist-vendored` (third-party-ish) and `linguist-documentation`
+# (docs, not code) makes the bar read closer to the truth: this is a
+# documentation/skills repository.
+
+# Setup tooling — infrastructure, not the content
+setup                           linguist-vendored
+scripts/*                       linguist-vendored
+
+# Plugin manifests — config, not code
+.claude-plugin/*.json           linguist-vendored
+.codex-plugin/*.json            linguist-vendored
+.cursor-plugin/*.json           linguist-vendored
+
+# CI workflow — infrastructure
+.github/workflows/*.yml         linguist-vendored
+
+# All markdown is the substance of the repo
+*.md                            linguist-documentation
