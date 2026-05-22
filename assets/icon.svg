@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Halai wordmark icon — vector fallback for marketplace tiles that prefer SVG.
+  The canonical raster brand asset lives at:
+    https://media.hallah.ai/cms/static/icon-h.png
+  Keep this SVG in sync with that file when the brand changes.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Halai">
+  <title>Halai</title>
+  <rect width="100" height="100" rx="22" fill="#000000"/>
+  <text x="50" y="64"
+        text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif"
+        font-size="48"
+        font-weight="700"
+        fill="#FFFFFF"
+        letter-spacing="-2">H</text>
+</svg>

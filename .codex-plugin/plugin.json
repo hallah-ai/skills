@@ -1,0 +1,45 @@
+{
+  "name": "halai",
+  "version": "0.1.0",
+  "description": "Image and video generation, UGC composition, marketing creative, and studio-quality product photography via the Halai MCP server.",
+  "author": {
+    "name": "Halai",
+    "email": "support@hallah.ai",
+    "url": "https://hallah.ai"
+  },
+  "homepage": "https://hallah.ai",
+  "repository": "https://github.com/hallah-ai/skills",
+  "license": "MIT",
+  "keywords": [
+    "halai",
+    "image-generation",
+    "video-generation",
+    "ugc",
+    "marketing-studio",
+    "product-studio",
+    "mcp",
+    "mena"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Halai",
+    "shortDescription": "Generate images, videos, UGC, marketing assets, and product photography.",
+    "longDescription": "Halai Skills turn your agent into a creative production studio. Generate images and videos from prompts, produce UGC-style presenter clips from a script and selfie, create branded marketing creative from a product photo plus a prompt, and shoot studio-quality product photography in any scene. The plugin drives Halai's hosted MCP server — credits, daily and monthly caps, and audit log all live on your Halai account. Bilingual (English + Arabic), MENA-first.",
+    "developerName": "Halai",
+    "category": "Design",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://hallah.ai",
+    "defaultPrompt": [
+      "Generate a hero image for my landing page",
+      "Make a 9:16 UGC clip where I say a short product hook",
+      "Create a marketing video from this product photo",
+      "Studio product shots of my candle on warm oak"
+    ],
+    "brandColor": "#000000",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.png"
+  }
+}

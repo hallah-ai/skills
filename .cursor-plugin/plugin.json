@@ -1,0 +1,27 @@
+{
+  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
+  "name": "halai",
+  "displayName": "Halai",
+  "version": "0.1.0",
+  "description": "Image and video generation, UGC composition, marketing creative, and product photography via the Halai MCP server.",
+  "author": {
+    "name": "Halai",
+    "email": "support@hallah.ai"
+  },
+  "publisher": "Halai",
+  "homepage": "https://hallah.ai",
+  "repository": "https://github.com/hallah-ai/skills",
+  "license": "MIT",
+  "category": "ai-content",
+  "keywords": [
+    "halai",
+    "image-generation",
+    "video-generation",
+    "ugc",
+    "marketing-studio",
+    "product-studio",
+    "ai-video",
+    "ai-image",
+    "mcp"
+  ]
+}

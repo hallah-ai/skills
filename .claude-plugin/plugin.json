@@ -1,0 +1,24 @@
+{
+  "name": "halai",
+  "version": "0.1.0",
+  "description": "Halai AI skills: generate images and videos, create branded marketing assets, produce UGC presenter videos, and shoot studio-quality product photography via the Halai MCP server.",
+  "author": {
+    "name": "Halai",
+    "url": "https://hallah.ai"
+  },
+  "homepage": "https://hallah.ai",
+  "repository": "https://github.com/hallah-ai/skills",
+  "license": "MIT",
+  "keywords": [
+    "halai",
+    "image-generation",
+    "video-generation",
+    "ugc",
+    "marketing-studio",
+    "product-studio",
+    "ai-video",
+    "ai-image",
+    "mcp",
+    "mena"
+  ]
+}

@@ -1,0 +1,175 @@
+#!/usr/bin/env bash
+# halai-skills setup — first-time installation for Claude Code, Cursor, Codex, etc.
+# Halai skills drive an MCP server, not a CLI binary, so this script:
+#   1. Symlinks each skill into the agent's expected directory
+#   2. Reminds the user to connect https://mcp.hallah.ai/mcp in their agent
+# Idempotent: safe to run multiple times.
+set -euo pipefail
+
+# ─── Colors (degrade gracefully) ─────────────────────────────
+if [ -t 1 ] && command -v tput &>/dev/null && [ "$(tput colors 2>/dev/null || echo 0)" -ge 8 ]; then
+  GREEN=$(tput setaf 2) YELLOW=$(tput setaf 3) RED=$(tput setaf 1) BOLD=$(tput bold) RESET=$(tput sgr0)
+else
+  GREEN="" YELLOW="" RED="" BOLD="" RESET=""
+fi
+
+ok()   { echo "${GREEN}✓${RESET} $1"; }
+warn() { echo "${YELLOW}!${RESET} $1"; }
+err()  { echo "${RED}✗${RESET} $1"; }
+info() { echo "${BOLD}→${RESET} $1"; }
+
+# ─── Locate repo root ────────────────────────────────────────
+SKILL_DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ ! -f "$SKILL_DIR/VERSION" ] || [ ! -d "$SKILL_DIR/halai-generate" ]; then
+  err "Cannot find VERSION or halai-generate/ — run this script from the halai-skills repo root."
+  exit 1
+fi
+
+VERSION="$(cat "$SKILL_DIR/VERSION" | tr -d '[:space:]')"
+echo
+echo "${BOLD}Halai Skills setup — v$VERSION${RESET}"
+echo
+
+# ─── Parse flags ────────────────────────────────────────────
+HOST_OVERRIDE=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --host)
+      shift
+      [ $# -eq 0 ] && { err "--host requires a value: claude | cursor | codex"; exit 1; }
+      HOST_OVERRIDE="$1"
+      shift
+      ;;
+    --host=*)
+      HOST_OVERRIDE="${1#--host=}"
+      shift
+      ;;
+    --help|-h)
+      cat <<EOF
+Usage: ./setup [options]
+
+Options:
+  --host <agent>   Force install path for: claude, cursor, codex
+                   (auto-detected if omitted)
+  --help           Show this message
+
+Idempotent: safe to run multiple times.
+
+Halai skills drive the Halai MCP server at https://mcp.hallah.ai/mcp.
+After symlinking, you must add that URL to your agent's MCP / connector
+settings and approve the OAuth flow at https://hallah.ai.
+EOF
+      exit 0
+      ;;
+    *)
+      warn "Unknown flag: $1"
+      shift
+      ;;
+  esac
+done
+
+# ─── Detect agent host ──────────────────────────────────────
+detect_host() {
+  if [ -n "$HOST_OVERRIDE" ]; then
+    echo "$HOST_OVERRIDE"
+    return
+  fi
+  if [ -d "$HOME/.claude" ];  then echo "claude"; return; fi
+  if [ -d "$HOME/.cursor" ];  then echo "cursor"; return; fi
+  if [ -d "$HOME/.codex" ];   then echo "codex";  return; fi
+  echo "unknown"
+}
+
+HOST="$(detect_host)"
+case "$HOST" in
+  claude)  TARGET_DIR="$HOME/.claude/skills" ;;
+  cursor)  TARGET_DIR="$HOME/.cursor/plugins" ;;
+  codex)   TARGET_DIR="$HOME/.codex/plugins" ;;
+  unknown)
+    warn "Could not auto-detect agent host."
+    info "Re-run with --host <claude|cursor|codex>, or clone the repo manually into your agent's skills directory."
+    exit 1
+    ;;
+  *)
+    err "Unknown host: $HOST"
+    exit 1
+    ;;
+esac
+
+SKILLS=(halai-generate halai-ugc-studio halai-marketing-studio halai-product-studio)
+
+ok "Detected host: $HOST"
+ok "Target install path: $TARGET_DIR/<skill-name>"
+echo
+
+# ─── Step 1: Install skills (symlink) ───────────────────────
+mkdir -p "$TARGET_DIR"
+for skill in "${SKILLS[@]}"; do
+  src="$SKILL_DIR/$skill"
+  dst="$TARGET_DIR/$skill"
+  if [ ! -d "$src" ]; then
+    err "Source missing: $src"
+    continue
+  fi
+  if [ -L "$dst" ]; then
+    if [ "$(readlink "$dst")" = "$src" ]; then
+      ok "$skill already symlinked"
+    else
+      info "$skill: replacing stale symlink"
+      rm "$dst"
+      ln -s "$src" "$dst"
+      ok "$skill symlinked"
+    fi
+  elif [ -e "$dst" ]; then
+    warn "$dst exists but is not a symlink to $src — leaving alone."
+  else
+    ln -s "$src" "$dst"
+    ok "$skill symlinked"
+  fi
+done
+echo
+
+# ─── Step 2: Verify ─────────────────────────────────────────
+info "Verifying install…"
+fail=0
+for skill in "${SKILLS[@]}"; do
+  if [ -f "$TARGET_DIR/$skill/SKILL.md" ]; then
+    ok "$skill present"
+  else
+    err "$skill missing at $TARGET_DIR/$skill/SKILL.md"
+    fail=1
+  fi
+done
+echo
+
+if [ "$fail" -ne 0 ]; then
+  err "Setup completed with errors. Review the messages above."
+  exit 1
+fi
+
+# ─── Step 3: Final instructions ─────────────────────────────
+cat <<EOF
+${GREEN}${BOLD}Skills installed.${RESET}
+
+${BOLD}One more step:${RESET} connect the Halai MCP server in your agent.
+
+  1. Open your agent's MCP / connector settings.
+  2. Add a new MCP server with URL:
+
+       ${BOLD}https://mcp.hallah.ai/mcp${RESET}
+
+  3. Your agent will open a browser to https://hallah.ai — log in with your
+     Halai account and click ${BOLD}Allow${RESET}. That's it.
+
+Try one of these in your agent:
+
+  "Generate a hero image of a Saudi coffee cup at golden hour."
+  "Make a 9:16 UGC clip where I say a short product hook."
+  "Studio shots of my candle on warm oak, soft window light."
+
+Documentation:
+  README.md             — overview and skills table
+  COOKBOOK.md           — end-to-end recipes
+  CONTRIBUTING.md       — how to add or change a skill
+  INSTALL.md            — install options
+EOF

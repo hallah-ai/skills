@@ -1,0 +1,104 @@
+name: validate-skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify VERSION exists
+        run: |
+          test -f VERSION
+          VERSION=$(tr -d '[:space:]' < VERSION)
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
+
+      - name: Verify version sync across all manifests
+        run: bash scripts/update-check.sh
+
+      - name: Verify each skill has a SKILL.md with required frontmatter
+        run: |
+          fail=0
+          for skill in halai-generate halai-ugc-studio halai-marketing-studio halai-product-studio; do
+            f="$skill/SKILL.md"
+            if [ ! -f "$f" ]; then
+              echo "✗ missing $f"
+              fail=1
+              continue
+            fi
+            for field in '^version: ' '^name: ' '^description: ' '^argument-hint:' '^allowed-tools:'; do
+              if ! grep -Eq "$field" "$f"; then
+                echo "✗ $f missing frontmatter field: $field"
+                fail=1
+              fi
+            done
+          done
+          exit $fail
+
+      - name: Verify SKILL.md files stay under 300 lines
+        run: |
+          fail=0
+          for f in halai-*/SKILL.md; do
+            lines=$(wc -l < "$f")
+            if [ "$lines" -gt 300 ]; then
+              echo "✗ $f is $lines lines (max 300). Move content to references/."
+              fail=1
+            else
+              echo "✓ $f ($lines lines)"
+            fi
+          done
+          exit $fail
+
+      - name: Forbidden-token scan (infrastructure providers must not leak)
+        run: |
+          # These tokens must never appear in user-facing skill markdown.
+          # Internal documentation (CLAUDE.md, INSTALL.md, etc.) is allowed to
+          # MENTION them as part of the "do not say" rules — that's why we
+          # only scan the SKILL.md files and their references/.
+          fail=0
+          for f in halai-*/SKILL.md halai-*/references/*.md; do
+            [ -f "$f" ] || continue
+            # Allow the words inside backtick code spans + table cells when
+            # they are part of the don't-leak rules. Detect bare prose mentions.
+            if grep -iEn '\b(fal\.ai|fal-ai)\b' "$f" >/dev/null; then
+              echo "✗ $f references fal.ai — strip infrastructure name"
+              fail=1
+            fi
+            if grep -iEn '\breplicate\b' "$f" >/dev/null; then
+              echo "✗ $f references replicate — strip infrastructure name"
+              fail=1
+            fi
+            if grep -Ein '\bq_(img|vid)_[a-z]+\b' "$f" >/dev/null; then
+              echo "✗ $f references internal queue name"
+              fail=1
+            fi
+            if grep -Ein '\bworker-[a-z0-9-]+\b' "$f" >/dev/null; then
+              echo "✗ $f references internal worker name"
+              fail=1
+            fi
+          done
+          exit $fail
+
+      - name: Brand-name check (must be "Halai", not "hallai")
+        run: |
+          fail=0
+          # User-facing markdown should use "Halai" (one L, brand spelling).
+          # "hallai" is permitted only inside backtick code spans (paths /
+          # identifiers) and inside double-quoted rule references in internal
+          # contributor docs (CLAUDE.md, CONTRIBUTING.md) where the literal
+          # token is the subject of a rule. We strip both before checking.
+          for f in README.md INSTALL.md INSTALL_FOR_AGENTS.md COOKBOOK.md halai-*/SKILL.md halai-*/references/*.md; do
+            [ -f "$f" ] || continue
+            # Remove backtick spans and double-quoted strings, then check for
+            # lowercase "hallai".
+            stripped=$(sed -E 's/`[^`]*`//g; s/"[^"]*"//g' "$f")
+            if echo "$stripped" | grep -Eqn '\bhallai\b'; then
+              echo "✗ $f contains user-facing 'hallai' (use 'Halai')"
+              fail=1
+            fi
+          done
+          exit $fail

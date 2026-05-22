@@ -1,0 +1,37 @@
+{
+  "name": "halai",
+  "owner": {
+    "name": "Halai",
+    "url": "https://hallah.ai"
+  },
+  "plugins": [
+    {
+      "name": "halai",
+      "source": "./",
+      "description": "Image and video generation, UGC composition, marketing creative, and product photography via the Halai MCP server.",
+      "version": "0.1.0",
+      "skills": [
+        {
+          "name": "generate",
+          "path": "halai-generate",
+          "invoke": "/halai:generate"
+        },
+        {
+          "name": "ugc-studio",
+          "path": "halai-ugc-studio",
+          "invoke": "/halai:ugc-studio"
+        },
+        {
+          "name": "marketing-studio",
+          "path": "halai-marketing-studio",
+          "invoke": "/halai:marketing-studio"
+        },
+        {
+          "name": "product-studio",
+          "path": "halai-product-studio",
+          "invoke": "/halai:product-studio"
+        }
+      ]
+    }
+  ]
+}
